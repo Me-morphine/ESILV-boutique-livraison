@@ -1,0 +1,22 @@
+name: CI
+on:
+  pull-request: #! pull_request au lieu de pull-request
+    branches: [ main ]
+  push:
+    branches: [ main ]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: npm ci
+      - run: npm run lint
+  test:
+    needs: lints #! lint au lieu de lints
+    #! pas de runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: npm test #! test avant de ci 
+      - run: npm ci
